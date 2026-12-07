@@ -4,7 +4,7 @@ A paint-splatter rhythm game for Android that plays along with your Spotify song
 
 ## Download
 
-Get the latest APK from the [Releases page](../../releases/latest) (`TTR3-Clone-v1.0.apk`).
+Get the latest APK from the [Releases page](../../releases/latest) (the `TTR3-Clone-v….apk` file under Assets).
 
 ## Install
 
