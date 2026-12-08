@@ -29,7 +29,7 @@ Download the newer APK from Releases and install it over the old one. Your score
 
 ## Database (Supabase)
 
-The friends high score board and the cloud charts live in a [Supabase](https://supabase.com) project (a hosted Postgres database). The whole schema is in [`supabase/schema.sql`](supabase/schema.sql):
+The friends high score board and the cloud charts live in a [Supabase](https://supabase.com) project (a hosted Postgres database). The whole schema is in [`supabase/schema.sql`](supabase/schema.sql), the same file as in the [charter repo](https://github.com/goforwilly/ttr3-clone-charter/tree/main/supabase), with a longer guide in [`supabase/README.md`](supabase/README.md):
 
 | Object | What it holds | Who can use it |
 |---|---|---|
@@ -52,11 +52,8 @@ The released APK has William's Supabase address and anon key built in, so it alw
    ```bash
    openssl rand -hex 32
    ```
-   Keep it private. Then get its SHA-256 hash:
-   ```bash
-   printf '%s' 'YOUR_SECRET_HERE' | sha256sum
-   ```
-3. **Create the tables.** In your project, open **SQL Editor > New query**, paste all of [`supabase/schema.sql`](supabase/schema.sql), replace `<SHA256_OF_YOUR_PUBLISH_SECRET>` with the hash from step 2 (keep the quotes), and click **Run**. You should see "Success. No rows returned". It's safe to run again later, for example after updating to a newer schema.
+   Keep it private. The database only ever stores its SHA-256 hash.
+3. **Create the tables.** In your project, open **SQL Editor > New query**, paste all of [`supabase/schema.sql`](supabase/schema.sql), replace `CHANGE-ME-publish-secret` (near the end) with your secret from step 2, and click **Run**. You should see "Success. No rows returned". It's safe to run again later. Don't save the file with your secret in it.
 4. **Find your address and key.** Open **Project Settings > API** (or **Data API**) and copy the **Project URL** (`https://<your-project-ref>.supabase.co`) and the **anon / public** key. The anon key is meant to be public, since the app ships with it. Never put the **service_role** key in the app or in a repo.
 5. **Build the app with them.** In the app's source, set `PROJECT_URL` and `ANON_KEY` in `Online.kt` to your values, then build and install it. (The app source isn't in this repo.)
 6. **Point the charter at it.** In the charter ([ttr3-clone-charter](https://github.com/goforwilly/ttr3-clone-charter)), put your Project URL, anon key and the publish secret from step 2 in `~/.config/ttr3-charter/cloud.json` as `{"url": "...", "anonKey": "...", "publishSecret": "..."}` (see its README). Charts you publish then show up in your build of the app.

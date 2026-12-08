@@ -1,8 +1,8 @@
--- TTR3 Clone database schema for Supabase (Postgres).
--- Paste all of this into Supabase > SQL Editor > New query, then Run. It's safe to run again.
--- Before running, replace <SHA256_OF_YOUR_PUBLISH_SECRET> below (see README: Self-hosting).
+-- TTR3 Clone database (Supabase). Paste all of this into Supabase > SQL Editor > New query, then Run.
+-- Safe to run more than once. Before running, replace CHANGE-ME-publish-secret below with your own long random
+-- secret (the same one you put in the charter's cloud.json). Only its SHA-256 is stored.
 
--- ===== Part 1: friends leaderboard =====
+-- ===== Part 1: friends leaderboard (used by the app) =====
 
 create table if not exists players (
   id uuid primary key,
@@ -56,13 +56,8 @@ end $$;
 revoke all on function submit_score from public;
 grant execute on function submit_score to anon;
 
--- Databases made before Expert existed: let scores take EXPERT too.
-alter table scores drop constraint if exists scores_difficulty_check;
-alter table scores add constraint scores_difficulty_check check (difficulty in ('EASY', 'MEDIUM', 'HARD', 'EXPERT'));
-
--- ===== Part 2: cloud charts =====
--- Anyone with the app can read songs; only the charter, which knows the publish secret, can add,
--- change or remove them. Only the secret's SHA-256 is stored.
+-- ===== Part 2: cloud charts (the charter publishes, the app reads) =====
+-- Anyone with the app can read; only the charter (which knows the publish secret) can add, change or remove songs.
 
 create table if not exists charter_secret (
   id int primary key default 1 check (id = 1),
@@ -70,7 +65,7 @@ create table if not exists charter_secret (
 );
 alter table charter_secret enable row level security;
 revoke all on charter_secret from anon, authenticated;
-insert into charter_secret (id, secret_sha256) values (1, '<SHA256_OF_YOUR_PUBLISH_SECRET>')
+insert into charter_secret (id, secret_sha256) values (1, encode(extensions.digest('CHANGE-ME-publish-secret', 'sha256'), 'hex'))
   on conflict (id) do update set secret_sha256 = excluded.secret_sha256;
 
 -- One row per song: the same JSON object as one entry of setlist.json's "songs" array.
