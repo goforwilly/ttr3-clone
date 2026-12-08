@@ -2,6 +2,8 @@
 
 A paint-splatter rhythm game for Android that plays along with your Spotify songs. Tap the paint drops as they hit the circles. New charts download automatically when you open the app.
 
+Songs are charted on a computer with the companion **[TTR3 Clone Charter](https://github.com/goforwilly/ttr3-clone-charter)**, which publishes new charts straight to the app.
+
 ## Download
 
 Get the latest APK from the [Releases page](../../releases/latest) (the `TTR3-Clone-v….apk` file under Assets).
